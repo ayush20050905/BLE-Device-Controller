@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2b">
+<title>BLE Device Controller</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">ᛒ</div><div><h1>BLE Device Controller</h1><p>Web Bluetooth · GATT</p></div><span id="badge" class="badge" role="status">Disconnected</span><button id="installApp" class="secondary small" hidden>Install app</button></header>
+<section class="panel connection">
+<h2>Connection</h2>
+<p id="device">No device selected</p>
+<p id="availability" class="muted" role="status">Checking browser compatibility…</p>
+<div class="actions"><button id="connect">Scan &amp; connect</button><button id="disconnect" class="secondary" disabled>Disconnect</button></div>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<div class="layout">
+<section class="panel"><h2>Device control</h2><p class="muted">Power value <span class="reading" id="powerValue">—</span></p><div class="actions"><button id="on" disabled>Power on</button><button id="off" class="secondary" disabled>Power off</button></div><hr><h2>Configuration</h2><label for="level">Set device level <output id="levelOut">50%</output></label><input id="level" type="range" min="0" max="100" value="50" disabled><p class="muted">Last read: <span id="levelValue">—</span></p><button id="apply" disabled>Apply level</button></section>
+<section class="panel"><h2>Device status</h2><div class="statusValue" id="statusValue">—</div><p class="muted">Status characteristic (hex)</p><div class="actions"><button id="read" class="secondary" disabled>Read all values</button><button id="notify" class="secondary" disabled>Enable notifications</button></div><p id="notifyState" class="muted">Notifications inactive</p><p class="note">nRF Connect is a simulated peripheral. Power and configuration commands change GATT values; they do not operate the phone's hardware. Status may be updated manually on the peripheral.</p></section>
+</div>
+<section class="panel"><div class="section-head"><h2>Communication log</h2><button id="clear" class="small secondary">Clear</button></div><ol id="logs" aria-live="polite" aria-label="Communication log"><li>Waiting for connection…</li></ol></section>
+<details class="panel"><summary>GATT profile &amp; setup</summary><p>On the OnePlus, enable the configured GATT server and start connectable advertising with this service UUID. Open this page in Chrome on the Redmi over HTTPS.</p><dl><dt>Service</dt><dd>12345678-1234-1234-1234-123456789000</dd><dt>Power · Read / Write</dt><dd>12345678-1234-1234-1234-123456789001</dd><dt>Configuration · Read / Write</dt><dd>12345678-1234-1234-1234-123456789002</dd><dt>Status · Read / Notify</dt><dd>12345678-1234-1234-1234-123456789003</dd></dl></details>
+</main>
+<script src="bluetooth.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
